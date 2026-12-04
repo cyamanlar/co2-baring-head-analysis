@@ -1,8 +1,8 @@
-"""Homework 2 - Schematic plot, power transformation and the d_lambda statistic.
+"""Part 2 - Schematic plot, power transformation and the d_lambda statistic.
 
 Run from the repository root:
 
-    python scripts/hw2_reexpression.py
+    python scripts/reexpression.py
 """
 import sys
 from pathlib import Path
@@ -46,7 +46,7 @@ for lam in LAMBDAS:
         "whisker_ratio": (t["max"] - t["q75"]) / (t["q25"] - t["min"]),
     })
 table = pd.DataFrame(rows)
-table.round(4).to_csv(RES / "hw2_d_lambda.csv", index=False)
+table.round(4).to_csv(RES / "d_lambda.csv", index=False)
 print(table.round(4).to_string(index=False), "\n")
 
 grid = np.round(np.arange(-6, 3.0001, 0.05), 2)
@@ -73,7 +73,7 @@ ax.set_ylabel("(T₁(x) − median) / IQR")
 ax.set_title("Schematic plots of the power-transformed CO₂ data "
              f"(optimum λ = {best_trial:g} highlighted, + = mean)")
 ax.grid(axis="x", visible=False)
-fig.savefig(FIG / "hw2_schematic_plots.png")
+fig.savefig(FIG / "schematic_plots.png")
 
 # ------------------------------------------------------------ Figure: d_lambda curve
 fig, ax = plt.subplots(figsize=(8, 4))
@@ -89,4 +89,4 @@ ax.set_xlabel("λ")
 ax.set_ylabel("d_λ = |mean − median| / IQR")
 ax.set_title("Choosing the symmetry-producing power transformation")
 ax.legend(loc="upper left")
-fig.savefig(FIG / "hw2_d_lambda_curve.png")
+fig.savefig(FIG / "d_lambda_curve.png")

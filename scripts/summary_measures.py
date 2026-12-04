@@ -1,9 +1,9 @@
-"""Homework 1 - Numerical summary measures of monthly CO2 at Baring Head.
+"""Part 1 - Numerical summary measures of monthly CO2 at Baring Head.
 
 Computes Type I (power) means, median, trimmed mean, skewness of x^r and
 histograms. Run from the repository root:
 
-    python scripts/hw1_summary_measures.py
+    python scripts/summary_measures.py
 """
 import sys
 from pathlib import Path
@@ -49,9 +49,9 @@ other = pd.DataFrame({
               x.std(ddof=0), x.std(ddof=0) / x.mean()],
 })
 
-means.round(4).to_csv(RES / "hw1_type1_means.csv", index=False)
-skew.round(4).to_csv(RES / "hw1_skewness.csv", index=False)
-other.round(4).to_csv(RES / "hw1_other_measures.csv", index=False)
+means.round(4).to_csv(RES / "type1_means.csv", index=False)
+skew.round(4).to_csv(RES / "skewness.csv", index=False)
+other.round(4).to_csv(RES / "other_measures.csv", index=False)
 
 print(f"n = {n}, period {df.date.min():%Y-%m} to {df.date.max():%Y-%m}\n")
 print("Type I means (ppm):\n", means.round(4).to_string(index=False), "\n")
@@ -61,7 +61,7 @@ print(f"Best Type I mean (min |S|): r = {best_r}, "
       f"M = {cs.power_mean(x, best_r):.4f} ppm")
 
 # ------------------------------------------------------------ Figures
-k = round(1 + 3.3 * np.log10(n))  # Sturges-type rule from the lecture
+k = round(1 + 3.3 * np.log10(n))  # Sturges-type rule
 
 
 def histogram(ax, data, title, xlabel):
@@ -79,7 +79,7 @@ c1 = histogram(axes[0], x, "Original data, x", "CO₂ (ppm)")
 c2 = histogram(axes[1], 1e3 / x, "Transformed data, y = x⁻¹", "x⁻¹ (×10⁻³ ppm⁻¹)")
 fig.suptitle(f"Histograms of monthly CO₂ at Baring Head (n = {n}, k = {k} classes)",
              x=0.01, y=1.04, ha="left", fontweight="bold")
-fig.savefig(FIG / "hw1_histograms.png")
+fig.savefig(FIG / "histograms.png")
 print("\nClass frequencies x:   ", c1.astype(int).tolist())
 print("Class frequencies 1/x: ", c2.astype(int).tolist())
 

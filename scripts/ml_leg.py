@@ -1,4 +1,4 @@
-"""ML leg of Homework 1-2: machine-learning counterparts of summary measures.
+"""ML leg: machine-learning counterparts of summary measures.
 
   ML-1  Forecasting the next 12 months (rolling origin, 6 origins):
         seasonal naive vs trend + harmonics (statistics) vs gradient boosting (ML)

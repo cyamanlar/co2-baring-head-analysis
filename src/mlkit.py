@@ -1,4 +1,4 @@
-"""Machine-learning counterparts of the summary-measure homework.
+"""Machine-learning counterparts of the summary-measure analysis.
 
     statistics (co2stats.py)                 ML counterpart (mlkit.py)
     trend line, mean level, skewness         trend + harmonic regression vs gradient boosting,

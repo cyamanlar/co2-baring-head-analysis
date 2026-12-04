@@ -1,7 +1,7 @@
-# ML leg: Homework 1–2 (summary measures and reexpression)
+# ML leg: summary measures and reexpression
 
 ## 1. ML question
-The homework asks for the mean level and the skewness of monthly CO₂. The ML version asks two prediction questions:
+The classical analysis asks for the mean level and the skewness of monthly CO₂. The ML version asks two prediction questions:
 - Can a model forecast the next 12 months of CO₂ at Baring Head, and which kind of model does it best?
 - Which months are unusual once the trend and the seasonal cycle are removed?
 
@@ -10,8 +10,8 @@ Regression (time-series forecasting) and unsupervised anomaly detection.
 
 ## 3. Statistical counterpart and baselines
 - **Seasonal naive** (same month last year + mean growth): the simplest baseline.
-- **Trend + harmonics by least squares** (quadratic trend, two annual harmonics): the classical model from the course (trend analysis, harmonic analysis).
-- **Schematic-plot fences** (Q1 − 1.5 IQR, Q3 + 1.5 IQR) from Homework 2 for outliers.
+- **Trend + harmonics by least squares** (quadratic trend, two annual harmonics): the classical model (trend analysis, harmonic analysis).
+- **Schematic-plot fences** (Q1 − 1.5 IQR, Q3 + 1.5 IQR) from Part 2 for outliers.
 
 ## 4. Algorithms and why
 - **Gradient boosting on (time, month):** the standard strong learner for tabular data. Included on purpose to show a key ML lesson: tree models cannot extrapolate beyond the range of the training data, so they fail on a rising trend.
@@ -41,6 +41,6 @@ Isolation Forest flags 9 months. The strongest are April–May 2016: the 2015/16
 ## 8. Interpretation and limits
 - The classical model wins. Boosting underestimates every forecast by about 5 ppm because it predicts at most the highest values it has seen. Never use plain tree models to extrapolate a trend (a warming climate, rising CO₂, sea level).
 - The hybrid adds nothing: the trend + harmonics model already captures the structure, and what remains is close to noise.
-- The skewness found in Homework 1 comes entirely from the accelerating trend. The residuals are symmetric, which confirms the Homework 2 conclusion with a different method.
+- The skewness found in Part 1 comes entirely from the accelerating trend. The residuals are symmetric, which confirms the Part 2 conclusion with a different method.
 - The flagged months are interannual anomalies (ENSO and the carbon cycle), not measurement errors. Anomaly detection finds unusual months, and a scientist must decide what they mean.
 - Gaps (29 missing months) are left as gaps; the quadratic trend does not capture multi-year variability.

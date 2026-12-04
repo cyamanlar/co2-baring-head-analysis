@@ -1,7 +1,7 @@
 """Small statistics toolkit used in the CO2 Baring Head analysis.
 
-All functions follow the definitions in the MTO 311E lecture notes
-(Numerical and Graphical Summary Measures).
+All functions follow the standard textbook definitions of numerical and
+graphical summary measures (power means, quantiles, fences, skewness).
 """
 from pathlib import Path
 
