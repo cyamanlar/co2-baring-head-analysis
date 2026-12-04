@@ -1,0 +1,10 @@
+date,co2_ppm,residual,outside_inner_fence,robust_z,robust_z_gt_3.5,isolation_forest,iso_score
+2002-07,369.23,-1.505,False,-2.01,False,True,0.643
+2002-08,368.87,-1.951,False,-2.6,False,True,0.644
+2008-12,381.6,-1.672,False,-2.23,False,True,0.659
+2016-04,401.55,1.973,False,2.61,False,True,0.747
+2016-05,402.16,2.088,True,2.76,False,True,0.68
+2018-01,404.75,1.201,False,1.58,False,True,0.668
+2018-04,405.81,1.423,False,1.88,False,True,0.634
+2018-06,404.84,-0.357,False,-0.48,False,True,0.694
+2023-01,415.16,-0.996,False,-1.33,False,True,0.675

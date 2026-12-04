@@ -1,0 +1,5 @@
+model,rmse,mae,bias,skill_vs_naive
+Seasonal naive,0.989,0.865,0.785,0.0
+Trend + harmonics (OLS),0.707,0.605,0.22,0.285
+Gradient boosting,5.469,5.254,5.254,-4.532
+Hybrid (OLS + boosting),0.712,0.606,0.225,0.28
